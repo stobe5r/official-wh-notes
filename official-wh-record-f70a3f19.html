@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>简明指南 – 威廉希尔</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #fae8d1 0%, #fbd7b0 50%, #f5c6a0 100%);
+      color: #2e2b28;
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-wrap {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 252, 248, 0.65);
+      backdrop-filter: blur(4px);
+      border-radius: 3rem 3rem 2rem 2rem;
+      box-shadow: 0 20px 40px -10px rgba(180, 100, 50, 0.25);
+      padding: 1.8rem 2rem 2.6rem;
+    }
+
+    /* 导航 */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0.2rem 1.2rem;
+      border-bottom: 1px solid rgba(210, 140, 90, 0.25);
+      margin-bottom: 2rem;
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: 0.5px;
+      color: #7b4f3a;
+      background: rgba(255, 235, 215, 0.7);
+      padding: 0.2rem 1rem 0.4rem;
+      border-radius: 40px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4f3c2f;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.3rem 0.1rem;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #c4875a;
+      color: #6e412b;
+    }
+
+    /* hero 区 */
+    .hero {
+      text-align: center;
+      padding: 1.2rem 0.5rem 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #4f3221;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      background: rgba(255, 245, 232, 0.5);
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* 卡片区 */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin: 2.2rem 0 1.3rem;
+      color: #583d2c;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, #cfa47e, transparent);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin: 1.2rem 0 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem 2rem;
+      box-shadow: 0 6px 16px rgba(150, 90, 50, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.25s;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 220, 185, 0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(150, 80, 40, 0.12);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #563b28;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+      border-left: 5px solid #dba074;
+      padding-left: 0.8rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.95rem;
+      color: #3d332b;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card ul li {
+      padding: 0.35rem 0 0.35rem 1.3rem;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: '·';
+      position: absolute;
+      left: 0.1rem;
+      color: #c4875a;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* 轻量说明区（FAQ风格） */
+    .faq-summary {
+      background: rgba(255, 248, 238, 0.7);
+      border-radius: 32px;
+      padding: 1.8rem 2rem;
+      margin: 2.2rem 0 1.5rem;
+      border: 1px solid rgba(210, 160, 110, 0.25);
+    }
+
+    .faq-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px dashed rgba(170, 120, 75, 0.2);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      color: #4f3422;
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    .faq-a {
+      color: #3f3630;
+      font-size: 0.95rem;
+      padding-left: 0.4rem;
+    }
+
+    .notice-box {
+      background: #f7ede2;
+      border-radius: 40px;
+      padding: 1.3rem 2rem;
+      margin: 1.8rem 0 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.6rem 1.2rem;
+      border-left: 6px solid #be7f5a;
+    }
+
+    .notice-box span {
+      font-weight: 500;
+      color: #532f1c;
+    }
+
+    .inline-link {
+      color: #7b4c31;
+      text-decoration: none;
+      font-weight: 500;
+      background: rgba(255, 215, 180, 0.4);
+      padding: 0.1rem 0.7rem 0.2rem;
+      border-radius: 40px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .inline-link:hover {
+      background: #dba87a;
+      color: #2f1d12;
+    }
+
+    .footer-note {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6b5543;
+      border-top: 1px solid rgba(180, 130, 90, 0.2);
+      padding-top: 1.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 600px) {
+      .page-wrap {
+        padding: 1.2rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .nav-links {
+        gap: 1rem;
+        margin-top: 0.5rem;
+      }
+      .card-grid {
+        gap: 1.2rem;
+      }
+      .notice-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <div class="brand">📋 简明指南</div>
+    <div class="nav-links">
+      <a href="#intro">概览</a>
+      <a href="#scenes">场景</a>
+      <a href="#faq">常见问题</a>
+      <a href="#notice">提醒</a>
+    </div>
+  </nav>
+
+  <!-- hero 介绍 -->
+  <div class="hero" id="intro">
+    <h1>威廉希尔 · 访问笔记</h1>
+    <p>一份围绕 <a href="https://official-wh.com" class="inline-link">威廉希尔</a> 整理的轻量说明，涵盖访问思路、场景参考与实用提醒。内容保持真实，不夸大，不误导。</p>
+  </div>
+
+  <!-- 三个场景模块 -->
+  <div class="section-title" id="scenes">常见使用场景</div>
+  <div class="card-grid">
+    <div class="card">
+      <h3>信息浏览</h3>
+      <p>通过 <a href="https://official-wh.com" class="inline-link">威廉希尔</a> 可以查看体育赛事动态、数据统计及相关资讯。页面结构清晰，适合日常快速查阅。</p>
+      <ul>
+        <li>赛事日程与结果</li>
+        <li>队伍/选手数据</li>
+        <li>新闻与简报</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>内容探索</h3>
+      <p>网站提供多种分类和筛选方式，方便按联赛、时间或热门程度查找内容。信息呈现偏重实用性，无过度渲染。</p>
+      <ul>
+        <li>按联赛/赛事筛选</li>
+        <li>热门与焦点推荐</li>
+        <li>历史记录回溯</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>常规访问</h3>
+      <p>日常使用时建议保持浏览器为最新版本，并注意网络环境稳定。如果遇到加载问题，可尝试刷新或更换时段。</p>
+      <ul>
+        <li>推荐使用电脑/平板访问</li>
+        <li>关闭广告拦截器（如影响显示）</li>
+        <li>注意核对网址正确性</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 常见说明 (FAQ 摘要形式) -->
+  <div class="faq-summary" id="faq">
+    <div style="font-weight: 600; font-size: 1.15rem; color: #4f3422; margin-bottom: 0.5rem;">常见简要说明</div>
+    <div class="faq-item">
+      <span class="faq-q">▸ 网站主要提供什么内容？</span>
+      <div class="faq-a">主要围绕体育赛事信息、数据及新闻资讯，页面以信息展示为主，结构偏简洁。</div>
+    </div>
+    <div class="faq-item">
+      <span class="faq-q">▸ 是否需要注册？</span>
+      <div class="faq-a">部分功能或内容浏览无需注册，但特定互动（如个性化设置）可能需创建账户。建议根据页面提示操作。</div>
+    </div>
+    <div class="faq-item">
+      <span class="faq-q">▸ 移动端访问体验如何？</span>
+      <div class="faq-a">页面适配了移动设备，但部分数据表格在窄屏下可能需横屏或缩放查看。整体导航相对友好。</div>
+    </div>
+    <div class="faq-item">
+      <span class="faq-q">▸ 如何确保访问的是正确站点？</span>
+      <div class="faq-a">直接输入或通过可靠渠道进入 <a href="https://official-wh.com" class="inline-link">威廉希尔</a>，注意核对域名拼写，避免仿冒或相似地址。</div>
+    </div>
+  </div>
+
+  <!-- 特别提醒区 -->
+  <div class="notice-box" id="notice">
+    <span>📌 访问提醒</span>
+    <div style="flex:1; min-width: 200px;">
+      <ul style="list-style: none; padding-left: 0; margin: 0;">
+        <li style="padding: 0.15rem 0;">• 建议通过官方直接访问 <a href="https://official-wh.com" class="inline-link">威廉希尔</a>，避免第三方链接混淆。</li>
+        <li style="padding: 0.15rem 0;">• 如遇到页面加载异常，可检查网络或稍后重试，不要轻信非官方公告。</li>
+        <li style="padding: 0.15rem 0;">• 不传播不实信息，理性看待所有内容，以官方页面为准。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer-note">
+    <p>本页为辅助说明页，内容仅供参考，不构成任何承诺或引导。具体以 <a href="https://official-wh.com" class="inline-link" style="background: transparent; padding: 0;">威廉希尔</a> 网站实际信息为准。</p>
+    <p style="margin-top: 0.6rem; opacity: 0.7;">—— 整理于日常访问笔记 · 简单清晰 ——</p>
+  </div>
+</div>
+</body>
+</html>
